@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiPath · 初中英语全能精学系统</title>
+  <style>
+    :root {
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: #EEF2FF;
+      --accent: #0EA5E9;
+      --green: #10B981;
+      --green-soft: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-soft: #FFFBEB;
+      --red: #EF4444;
+      --red-soft: #FEF2F2;
+      --text: #0F172A;
+      --text-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4F46E5, #0EA5E9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .nav-tab:hover { color: var(--primary); }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .badge-count {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .nav-tab.active .badge-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-soft { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-soft:hover:not(:disabled) { border-color: #CBD5E1; background: var(--surface-soft); }
+    .btn-green { background: var(--green-soft); color: #047857; border-color: #A7F3D0; }
+    .btn-amber { background: var(--amber-soft); color: #B45309; border-color: #FDE68A; }
+    .btn-red { background: var(--red-soft); color: #B91C1C; border-color: #FECACA; }
+    .btn-indigo { background: var(--primary-soft); color: var(--primary); border-color: #C7D2FE; }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-card .label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-card .value { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 2px; }
+    .stat-card .icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 20px;
+      background: var(--primary-soft);
+    }
+
+    /* Section Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .panel-title { font-size: 18px; font-weight: 800; }
+
+    /* Filter pills */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .item-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-card:hover {
+      transform: translateY(-2px);
+      border-color: #A5B4FC;
+      box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.14);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tag-g7 { background: #ECFDF5; color: #047857; }
+    .tag-g8 { background: #EFF6FF; color: #1D4ED8; }
+    .tag-g9 { background: #F5F3FF; color: #6D28D9; }
+    .tag-lexile { background: #F1F5F9; color: #475569; }
+    .tag-custom { background: #FDF2F8; color: #BE185D; }
+
+    /* Sub-mode bar */
+    .submode-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Word Table */
+    .word-list {
+      display: grid;
+      gap: 10px;
+    }
+    .word-row {
+      display: grid;
+      grid-template-columns: 180px 150px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .word-en { font-size: 17px; font-weight: 800; color: var(--text); }
+    .word-phon { font-size: 13px; color: var(--muted); font-family: "Lucida Sans Unicode", sans-serif; }
+    .word-cn { font-size: 14px; font-weight: 600; color: var(--text-2); }
+    .word-ex { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .mask-blur {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+    .mask-blur:hover, .mask-blur.unmasked { filter: none; }
+
+    /* Dictation Stage */
+    .dict-stage {
+      max-width: 680px;
+      margin: 8px auto;
+      text-align: center;
+      padding: 28px 22px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface-soft);
+    }
+    .dict-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .dict-cn-hint {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 14px 0 4px;
+    }
+    .dict-phon-hint {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .dict-input-wrap {
+      position: relative;
+      max-width: 420px;
+      margin: 0 auto 14px;
+    }
+    .dict-input {
+      width: 100%;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      outline: none;
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .dict-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12); }
+    .dict-input.ok { border-color: var(--green); background: var(--green-soft); color: #065F46; }
+    .dict-input.err { border-color: var(--red); background: var(--red-soft); color: #991B1B; }
+
+    .letter-feedback {
+      min-height: 36px;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .lf-char {
+      width: 28px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+    }
+    .lf-char.match { background: var(--green-soft); border-color: #6EE7B7; color: #047857; }
+    .lf-char.mismatch { background: var(--red-soft); border-color: #FCA5A5; color: #DC2626; }
+    .lf-char.hinted { background: var(--amber-soft); border-color: #FCD34D; color: #B45309; }
+
+    /* Reading & Quiz Split View */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .split-layout.reading-only {
+      grid-template-columns: 1fr;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .passage-pane {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-pane {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .sentence-block {
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border-left: 3px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .sentence-block:hover { background: #F8FAFC; }
+    .sentence-block.speaking-sent {
+      background: #EEF2FF;
+      border-left-color: var(--primary);
+    }
+    .sentence-block.evidence-hit {
+      background: #FEF3C7 !important;
+      border-left-color: #D97706 !important;
+      animation: pulseHit 1.4s ease;
+    }
+    @keyframes pulseHit {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      100% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+    .sent-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .sent-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .sent-num:hover { background: var(--primary-soft); color: var(--primary); }
+    .sent-en {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--text);
+      flex: 1;
+    }
+    .sent-cn {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-left: 34px;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed #E2E8F0;
+    }
+
+    /* Lute-style word coloring */
+    .r-word {
+      cursor: pointer;
+      padding: 1px 3px;
+      border-radius: 5px;
+      transition: background 0.12s;
+    }
+    .r-word:hover { background: #E0E7FF; }
+    .r-word.st-unknown {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-bottom: 2px solid #F87171;
+    }
+    .r-word.st-learning {
+      background: #FEF3C7;
+      color: #92400E;
+      border-bottom: 2px solid #FBBF24;
+    }
+    .r-word.st-known {
+      background: #DCFCE7;
+      color: #065F46;
+    }
+
+    /* Word lookup floating card */
+    .lookup-bar {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid #C7D2FE;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lookup-bar.show { display: flex; }
+
+    /* Grammar Notes */
+    .grammar-box {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      padding: 12px 16px;
+    }
+    .grammar-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .grammar-item {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+
+    /* Quiz styles */
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-soft);
+    }
+    .q-type {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .q-opt {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: inherit;
+    }
+    .q-opt:hover:not(:disabled) { border-color: #818CF8; background: #EEF2FF; }
+    .q-opt.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .q-opt.correct { border-color: var(--green); background: var(--green-soft); color: #065F46; }
+    .q-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #991B1B; }
+    .q-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-2); }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+    .form-control:focus { border-color: var(--primary); }
+    textarea.form-control { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .split-layout { grid-template-columns: 1fr; }
+      .quiz-pane { position: static; max-height: none; }
+      .word-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('vocab')">
+        <div class="brand-icon">LP</div>
+        <div>
+          <h1>LexiPath · 初中英语全能精学系统</h1>
+          <small>单元词库听写 · 分级篇章精读 · 中考阅读理解 Quiz</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="vocab" onclick="switchTab('vocab')">🎧 单元词库听写</button>
+        <button class="nav-tab" data-tab="reading" onclick="switchTab('reading')">📖 分级篇章精读 & Quiz</button>
+        <button class="nav-tab" data-tab="notebook" onclick="switchTab('notebook')">
+          📌 错词本 & 导入 <span class="badge-count" id="navWrongCount">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="btn btn-soft btn-sm" onclick="exportData()" title="导出学习记录与自定义词库">📤 导出备份</button>
+        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importJsonInput').click()" title="导入 JSON 备份">📥 导入</button>
+        <input id="importJsonInput" type="file" accept=".json" class="hidden" onchange="importData(event)" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard Stats -->
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div>
+          <div class="label">已听写通过单词</div>
+          <div class="value" id="statMastered">0</div>
+        </div>
+        <div class="icon">✅</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="label">待攻克错词/生词</div>
+          <div class="value" id="statWrong" style="color:var(--red);">0</div>
+        </div>
+        <div class="icon" style="background:var(--red-soft);">📌</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="label">精读完成篇数</div>
+          <div class="value" id="statReadDone">0 / 6</div>
+        </div>
+        <div class="icon" style="background:var(--green-soft);">📖</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="label">Quiz 平均正确率</div>
+          <div class="value" id="statQuizAcc">--</div>
+        </div>
+        <div class="icon" style="background:var(--amber-soft);">🎯</div>
+      </div>
+    </section>
+
+    <!-- ===================== MODULE 1: VOCAB & DICTATION ===================== -->
+    <section id="tab-vocab">
+      <!-- Unit Picker View -->
+      <div id="vocabUnitsView" class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">初中核心单元词库（七至九年级）</div>
+            <div style="font-size:13px; color:var(--muted);">选择单元进入：词表自测预习 / 沉浸听写纠错 / 语境例句填空</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-red btn-sm" onclick="startWrongWordsDictation()">🔥 错词专项听写</button>
+            <button class="btn btn-indigo btn-sm" onclick="switchTab('notebook', 'import-vocab')">➕ 导入自定义词表</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="vocabGradeFilter">
+          <button class="pill active" data-grade="ALL" onclick="filterVocabGrade('ALL')">全部年级</button>
+          <button class="pill" data-grade="7" onclick="filterVocabGrade('7')">七年级 · 基础夯实</button>
+          <button class="pill" data-grade="8" onclick="filterVocabGrade('8')">八年级 · 进阶拓展</button>
+          <button class="pill" data-grade="9" onclick="filterVocabGrade('9')">九年级 · 中考冲刺</button>
+        </div>
+
+        <div class="card-grid" id="vocabUnitGrid"></div>
+      </div>
+
+      <!-- Unit Workspace View -->
+      <div id="vocabWorkView" class="panel hidden">
+        <div class="submode-bar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="closeVocabUnit()">← 返回单元列表</button>
+            <strong id="activeUnitTitle" style="font-size:16px;">Unit</strong>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-indigo" id="modeBtn-preview" onclick="setVocabMode('preview')">📋 词表预习</button>
+            <button class="btn btn-sm btn-soft" id="modeBtn-dictation" onclick="setVocabMode('dictation')">🎧 沉浸听写</button>
+            <button class="btn btn-sm btn-soft" id="modeBtn-cloze" onclick="setVocabMode('cloze')">✍️ 语境填空</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Preview -->
+        <div id="vocabMode-preview">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" id="btnMaskCn" onclick="toggleMask('cn')">👁️ 遮挡中文自测</button>
+              <button class="btn btn-soft btn-sm" id="btnMaskEn" onclick="toggleMask('en')">👁️ 遮挡英文自测</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="setVocabMode('dictation')">开始本单元听写 →</button>
+          </div>
+          <div class="word-list" id="previewWordList"></div>
+        </div>
+
+        <!-- Mode B: Dictation -->
+        <div id="vocabMode-dictation" class="hidden">
+          <div class="dict-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <span class="dict-progress" id="dictProgress" style="margin:0;">1 / 10</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-soft btn-sm" id="btnDictSpeed" onclick="toggleDictSpeed()">🐢 语速 0.9x</button>
+                <button class="btn btn-soft btn-sm" onclick="toggleDictCnHint()" id="btnDictCnToggle">👁️ 显示释义</button>
+                <button class="btn btn-amber btn-sm" onclick="revealDictHint()">💡 提示一字母</button>
+              </div>
+            </div>
+
+            <div style="margin:14px 0;">
+              <button class="btn btn-primary" style="padding:11px 22px; font-size:15px;" onclick="playCurrentDictWord()">🔊 播放发音 (Ctrl+Space)</button>
+            </div>
+
+            <div class="dict-cn-hint" id="dictCnHint"></div>
+            <div class="dict-phon-hint" id="dictPhonHint"></div>
+
+            <div class="letter-feedback" id="letterFeedback"></div>
+
+            <div class="dict-input-wrap">
+              <input id="dictInput" class="dict-input" type="text" autocomplete="off" spellcheck="false" placeholder="听音拼写单词，回车提交" />
+            </div>
+
+            <div id="dictFeedbackMsg" style="min-height:24px; font-size:14px; font-weight:700; margin-bottom:14px;"></div>
+
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-soft" onclick="skipDictWord()">跳过并记入错词本</button>
+              <button class="btn btn-primary" id="btnDictSubmit" onclick="checkDictInput()">核对拼写 (Enter)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode C: Context Cloze -->
+        <div id="vocabMode-cloze" class="hidden">
+          <div class="dict-stage" style="text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span class="dict-progress" id="clozeProgress" style="margin:0;">1 / 10</span>
+              <button class="btn btn-soft btn-sm" onclick="playCurrentClozeSentence()">🔊 朗读例句</button>
+            </div>
+            <div id="clozeSentence" style="font-size:20px; font-weight:700; line-height:1.7; margin-bottom:10px; color:var(--text);"></div>
+            <div id="clozeHint" style="font-size:14px; color:var(--muted); margin-bottom:16px;"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <input id="clozeInput" class="form-control" style="max-width:280px; font-size:17px; font-weight:700;" autocomplete="off" spellcheck="false" placeholder="输入所缺英文单词" />
+              <button class="btn btn-primary" onclick="checkClozeInput()">提交答案 (Enter)</button>
+              <button class="btn btn-soft" onclick="nextClozeQuestion(true)">查看答案并跳过</button>
+            </div>
+            <div id="clozeFeedback" style="font-size:14px; font-weight:700; min-height:24px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODULE 2 & 3: READING + QUIZ ===================== -->
+    <section id="tab-reading" class="hidden">
+      <!-- Passage List -->
+      <div id="readingListView" class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">分级篇章精读 & 中考阅读理解</div>
+            <div style="font-size:13px; color:var(--muted);">Lexile 580L–1010L 梯度设计 · 支持 Lute 风格三态生词着色、长难句精讲与分栏定位 Quiz</div>
+          </div>
+          <button class="btn btn-indigo btn-sm" onclick="switchTab('notebook', 'import-reading')">➕ 导入自定义英文短文</button>
+        </div>
+
+        <div class="pill-row" id="readingGradeFilter">
+          <button class="pill active" data-grade="ALL" onclick="filterReadingGrade('ALL')">全部级别</button>
+          <button class="pill" data-grade="7" onclick="filterReadingGrade('7')">七年级 (580L–680L)</button>
+          <button class="pill" data-grade="8" onclick="filterReadingGrade('8')">八年级 (760L–850L)</button>
+          <button class="pill" data-grade="9" onclick="filterReadingGrade('9')">九年级 / 中考 (920L–1010L)</button>
+        </div>
+
+        <div class="card-grid" id="readingCardGrid"></div>
+      </div>
+
+      <!-- Reading & Quiz Split Workspace -->
+      <div id="readingWorkView" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="closeReading()">← 返回文章列表</button>
+            <span id="readGradeTag" class="tag tag-g7">七年级</span>
+            <span id="readLexileTag" class="tag tag-lexile">600L</span>
+            <strong id="readActiveTitle" style="font-size:17px;">Passage</strong>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" id="btnToggleAllCn" onclick="toggleAllPassageCn()">👁️ 显示全部译文</button>
+            <button class="btn btn-indigo btn-sm" id="btnReadAll" onclick="toggleReadAllSentences()">🔊 全文连读</button>
+            <button class="btn btn-primary btn-sm" id="btnToggleQuizPane" onclick="toggleQuizPane()">📝 隐藏/显示 Quiz</button>
+          </div>
+        </div>
+
+        <div class="split-layout" id="readingSplitLayout">
+          <!-- Left: Passage -->
+          <div class="passage-pane">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:8px;">
+              <div style="font-size:12.5px; color:var(--muted);">
+                💡 点击任意单词查义并标记掌握度：
+                <span style="background:#FEE2E2;color:#991B1B;padding:1px 6px;border-radius:4px;font-weight:700;">生词</span>
+                <span style="background:#FEF3C7;color:#92400E;padding:1px 6px;border-radius:4px;font-weight:700;">学习中</span>
+                <span style="background:#DCFCE7;color:#065F46;padding:1px 6px;border-radius:4px;font-weight:700;">已掌握</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted);">点击句号编号 [1] 朗读单句</div>
+            </div>
+
+            <div id="passageSentences"></div>
+
+            <!-- Interactive Word Lookup Bar -->
+            <div class="lookup-bar" id="lookupBar">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong id="lkWord" style="font-size:18px; color:var(--primary);">word</strong>
+                  <span id="lkPhon" style="font-size:13px; color:var(--muted);"></span>
+                  <button class="btn btn-soft btn-sm" onclick="speakText(activeLookupWord)">🔊 朗读</button>
+                </div>
+                <div id="lkMeaning" style="font-size:14px; color:var(--text-2); margin-top:4px;"></div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-red btn-sm" onclick="setWordStatus('unknown')">🔴 标为生词</button>
+                <button class="btn btn-amber btn-sm" onclick="setWordStatus('learning')">🟡 学习中</button>
+                <button class="btn btn-green btn-sm" onclick="setWordStatus('known')">🟢 已掌握</button>
+              </div>
+            </div>
+
+            <!-- Grammar Notes -->
+            <details class="grammar-box" id="grammarBox" open>
+              <summary>🔎 核心长难句与语法点拨</summary>
+              <div id="grammarContent"></div>
+            </details>
+          </div>
+
+          <!-- Right: Quiz -->
+          <div class="quiz-pane" id="quizPane">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:16px;">📝 中考阅读理解 Quiz</strong>
+                <div id="quizTimerDisplay" style="font-size:12px; color:var(--muted);">模式：即时解析</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-soft btn-sm" id="btnQuizMode" onclick="toggleQuizExamMode()">⏱️ 切换模拟计时</button>
+                <button class="btn btn-soft btn-sm" onclick="resetCurrentQuiz()">🔄 重做</button>
+              </div>
+            </div>
+
+            <div id="quizQuestionsContainer"></div>
+
+            <div id="quizExamSubmitWrap" class="hidden" style="margin-top:14px;">
+              <button class="btn btn-primary" style="width:100%; padding:11px;" onclick="submitExamQuiz()">📮 交卷并查看全部解析</button>
+            </div>
+            <div id="quizSummaryBox" class="hidden" style="margin-top:14px; padding:14px; border-radius:12px; background:var(--primary-soft); border:1px solid #C7D2FE; font-size:14px; font-weight:700; color:var(--primary);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODULE 4: NOTEBOOK & IMPORT ===================== -->
+    <section id="tab-notebook" class="hidden">
+      <div class="panel">
+        <div class="submode-bar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-indigo" id="nbBtn-list" onclick="setNotebookSub('list')">📌 错词与生词本</button>
+            <button class="btn btn-sm btn-soft" id="nbBtn-import-vocab" onclick="setNotebookSub('import-vocab')">📥 导入自定义单词单元</button>
+            <button class="btn btn-sm btn-soft" id="nbBtn-import-reading" onclick="setNotebookSub('import-reading')">📄 导入自定义英文短文</button>
+          </div>
+          <button class="btn btn-red btn-sm" onclick="startWrongWordsDictation()">🔥 开启错词专项听写</button>
+        </div>
+
+        <!-- Sub 1: Wrong & Unknown words -->
+        <div id="nbSub-list">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <div class="pill-row" style="margin:0;">
+              <button class="pill active" data-nbf="ALL" onclick="filterNotebook('ALL')">全部</button>
+              <button class="pill" data-nbf="dictation" onclick="filterNotebook('dictation')">听写错词</button>
+              <button class="pill" data-nbf="reading" onclick="filterNotebook('reading')">精读生词</button>
+            </div>
+            <button class="btn btn-soft btn-sm" onclick="clearMasteredFromNotebook()">🧹 清理已掌握词汇</button>
+          </div>
+          <div id="notebookList" class="word-list"></div>
+        </div>
+
+        <!-- Sub 2: Import Custom Vocab Unit -->
+        <div id="nbSub-import-vocab" class="hidden" style="max-width:740px;">
+          <h3 style="font-size:16px; margin-bottom:6px;">批量导入自定义单元词表</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+            每行一个单词，支持用 <code>|</code> 分隔：<code>单词 | 音标(可选) | 中文释义 | 例句(可选)</code>，或简写为 <code>单词, 中文释义</code>。
+          </p>
+          <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>单元名称</label>
+              <input id="impUnitTitle" class="form-control" placeholder="例如：人教版八上 Unit 3 重点词" />
+            </div>
+            <div class="form-group">
+              <label>所属年级</label>
+              <select id="impUnitGrade" class="form-control">
+                <option value="7">七年级</option>
+                <option value="8" selected>八年级</option>
+                <option value="9">九年级</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>单词列表</label>
+            <textarea id="impVocabText" class="form-control" placeholder="outgoing | /ˈaʊtɡəʊɪŋ/ | adj. 外向的 | My best friend is more outgoing than me.
+hard-working | /ˌhɑːdˈwɜːkɪŋ/ | adj. 工作努力的 | She is a hard-working student.
+competition, n. 比赛；竞赛"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="importCustomVocabUnit()">✅ 保存到单元词库</button>
+        </div>
+
+        <!-- Sub 3: Import Custom Reading Passage -->
+        <div id="nbSub-import-reading" class="hidden" style="max-width:740px;">
+          <h3 style="font-size:16px; margin-bottom:6px;">导入自定义英文真题 / 精读短文</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+            粘贴任意英文阅读理解文章，系统会自动按句拆分，立即支持 Lute 风格点词标记、逐句朗读与错词收录。
+          </p>
+          <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>文章标题</label>
+              <input id="impReadTitle" class="form-control" placeholder="例如：2026 中考模拟阅读 · AI in Daily Life" />
+            </div>
+            <div class="form-group">
+              <label>年级梯度</label>
+              <select id="impReadGrade" class="form-control">
+                <option value="7">七年级</option>
+                <option value="8">八年级</option>
+                <option value="9" selected>九年级</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>蓝思值估算</label>
+              <input id="impReadLexile" class="form-control" value="880L" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>英文正文（系统将自动按句标号）</label>
+            <textarea id="impReadBody" class="form-control" placeholder="Paste your English passage here. Each sentence will become interactive for reading aloud and vocabulary tracking!"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="importCustomReading()">✅ 生成精读篇章</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN CURRICULUM DATA (6 Units x 10 Words = 60 Core Words)
+    // =========================================================================
+    const BUILTIN_UNITS = [
+      {
+        id: "g7-u1", grade: "7", title: "七年级 · Unit 1 Campus & Daily Habits", desc: "校园生活与日常习惯高频词",
+        words: [
+          { word: "subject", phon: "/ˈsʌbdʒɪkt/", cn: "n. 学科；科目", ex: "My favorite subject at school is science." },
+          { word: "schedule", phon: "/ˈʃedjuːl/", cn: "n. 时间表；日程安排", ex: "We have a busy schedule on Monday morning." },
+          { word: "practice", phon: "/ˈpræktɪs/", cn: "v./n. 练习；实践", ex: "She needs to practice speaking English every day." },
+          { word: "library", phon: "/ˈlaɪbrəri/", cn: "n. 图书馆", ex: "Students should keep quiet in the school library." },
+          { word: "prepare", phon: "/prɪˈpeə(r)/", cn: "v. 准备", ex: "We need to prepare carefully for the math test." },
+          { word: "healthy", phon: "/ˈhelθi/", cn: "adj. 健康的", ex: "Eating fresh vegetables helps you stay healthy." },
+          { word: "exercise", phon: "/ˈeksəsaɪz/", cn: "n./v. 锻炼；练习", ex: "Morning exercise gives us energy for the whole day." },
+          { word: "helpful", phon: "/ˈhelpfl/", cn: "adj. 有帮助的；乐于助人的", ex: "Our monitor is always helpful to new classmates." },
+          { word: "remember", phon: "/rɪˈmembə(r)/", cn: "v. 记住；记起", ex: "Please remember to bring your dictionary tomorrow." },
+          { word: "habit", phon: "/ˈhæbɪt/", cn: "n. 习惯", ex: "Reading before bedtime is a really good habit." }
+        ]
+      },
+      {
+        id: "g7-u2", grade: "7", title: "七年级 · Unit 2 Nature & Weather", desc: "自然景观、季节与出行",
+        words: [
+          { word: "weather", phon: "/ˈweðə(r)/", cn: "n. 天气", ex: "The weather in spring is warm and pleasant." },
+          { word: "season", phon: "/ˈsiːzn/", cn: "n. 季节", ex: "Autumn is my favorite season of the year." },
+          { word: "mountain", phon: "/ˈmaʊntən/", cn: "n. 高山；山脉", ex: "They plan to climb the mountain this weekend." },
+          { word: "journey", phon: "/ˈdʒɜːni/", cn: "n. 旅行；行程", ex: "The train journey to the coast took three hours." },
+          { word: "protect", phon: "/prəˈtekt/", cn: "v. 保护", ex: "Everyone should protect wild animals and forests." },
+          { word: "forest", phon: "/ˈfɒrɪst/", cn: "n. 森林", ex: "Many birds build their nests deep in the forest." },
+          { word: "village", phon: "/ˈvɪlɪdʒ/", cn: "n. 村庄", ex: "My grandparents live in a peaceful mountain village." },
+          { word: "umbrella", phon: "/ʌmˈbrelə/", cn: "n. 雨伞", ex: "Take an umbrella with you because it looks cloudy." },
+          { word: "bright", phon: "/braɪt/", cn: "adj. 明亮的；聪明的", ex: "The stars look very bright on a clear night." },
+          { word: "fresh", phon: "/freʃ/", cn: "adj. 新鲜的；清新的", ex: "Open the window to let some fresh air in." }
+        ]
+      },
+      {
+        id: "g8-u1", grade: "8", title: "八年级 · Unit 1 Growth & Communication", desc: "人际沟通、性格与自我成长",
+        words: [
+          { word: "improve", phon: "/ɪmˈpruːv/", cn: "v. 改善；提高", ex: "Keeping a diary can improve your writing skills." },
+          { word: "confident", phon: "/ˈkɒnfɪdənt/", cn: "adj. 自信的", ex: "After weeks of training, he felt confident on stage." },
+          { word: "communicate", phon: "/kəˈmjuːnɪkeɪt/", cn: "v. 交流；沟通", ex: "Parents and teenagers need to communicate openly." },
+          { word: "compare", phon: "/kəmˈpeə(r)/", cn: "v. 比较；对比", ex: "Do not always compare yourself with other students." },
+          { word: "encourage", phon: "/ɪnˈkʌrɪdʒ/", cn: "v. 鼓励；激励", ex: "Good teachers always encourage students to ask questions." },
+          { word: "patient", phon: "/ˈpeɪʃnt/", cn: "adj. 有耐心的；n. 病人", ex: "Learning a foreign language requires you to be patient." },
+          { word: "independent", phon: "/ˌɪndɪˈpendənt/", cn: "adj. 独立的", ex: "Doing housework helps children become more independent." },
+          { word: "decision", phon: "/dɪˈsɪʒn/", cn: "n. 决定；抉择", ex: "Think twice before you make an important decision." },
+          { word: "experience", phon: "/ɪkˈspɪəriəns/", cn: "n. 经历；经验", ex: "Volunteering at the museum was a valuable experience." },
+          { word: "challenge", phon: "/ˈtʃælɪndʒ/", cn: "n./v. 挑战", ex: "She saw the difficult math problem as an exciting challenge." }
+        ]
+      },
+      {
+        id: "g8-u2", grade: "8", title: "八年级 · Unit 2 Science & Innovation", desc: "科技发明、互联网与科学探索",
+        words: [
+          { word: "invent", phon: "/ɪnˈvent/", cn: "v. 发明；创造", ex: "Scientists invent new tools to make life easier." },
+          { word: "technology", phon: "/tekˈnɒlədʒi/", cn: "n. 科技；技术", ex: "Modern technology has changed the way we study." },
+          { word: "discover", phon: "/dɪˈskʌvə(r)/", cn: "v. 发现；发觉", ex: "Astronomers hope to discover new planets in space." },
+          { word: "research", phon: "/rɪˈsɜːtʃ/", cn: "n./v. 研究；调查", ex: "The team did careful research on clean energy." },
+          { word: "convenient", phon: "/kənˈviːniənt/", cn: "adj. 方便的；便利的", ex: "High-speed trains make travel fast and convenient." },
+          { word: "connect", phon: "/kəˈnekt/", cn: "v. 连接；联系", ex: "The internet can connect people from all over the world." },
+          { word: "develop", phon: "/dɪˈveləp/", cn: "v. 发展；开发", ex: "Engineers are working to develop smarter robots." },
+          { word: "experiment", phon: "/ɪkˈsperɪmənt/", cn: "n. 实验；试验", ex: "We did an interesting chemistry experiment in the lab." },
+          { word: "curious", phon: "/ˈkjʊəriəs/", cn: "adj. 好奇的", ex: "Young children are naturally curious about everything." },
+          { word: "solution", phon: "/səˈluːʃn/", cn: "n. 解决办法；答案", ex: "Working together helped us find a creative solution." }
+        ]
+      },
+      {
+        id: "g9-u1", grade: "9", title: "九年级 · Unit 1 Environment & Society", desc: "环保议题、社会责任与中考高频词",
+        words: [
+          { word: "environment", phon: "/ɪnˈvaɪrənmənt/", cn: "n. 环境", ex: "We must take action to save our living environment." },
+          { word: "recycle", phon: "/ˌriːˈsaɪkl/", cn: "v. 回收利用", ex: "Families should sort and recycle paper and plastic." },
+          { word: "reduce", phon: "/rɪˈdjuːs/", cn: "v. 减少；降低", ex: "Riding a bike can reduce air pollution in cities." },
+          { word: "responsible", phon: "/rɪˈspɒnsəbl/", cn: "adj. 有责任感的", ex: "Every citizen should be responsible for protecting nature." },
+          { word: "volunteer", phon: "/ˌvɒlənˈtɪə(r)/", cn: "n. 志愿者；v. 自愿做", ex: "Many students volunteer to clean up the community park." },
+          { word: "influence", phon: "/ˈɪnfluəns/", cn: "n./v. 影响", ex: "Small daily choices can have a big influence on Earth." },
+          { word: "resource", phon: "/rɪˈsɔːs/", cn: "n. 资源", ex: "Fresh water is a precious resource that we cannot waste." },
+          { word: "community", phon: "/kəˈmjuːnəti/", cn: "n. 社区；群体", ex: "Our community built a new reading corner for kids." },
+          { word: "avoid", phon: "/əˈvɔɪd/", cn: "v. 避免；回避", ex: "Try to avoid using single-use plastic bags when shopping." },
+          { word: "balance", phon: "/ˈbæləns/", cn: "n./v. 平衡", ex: "Humans must keep a healthy balance with nature." }
+        ]
+      },
+      {
+        id: "g9-u2", grade: "9", title: "九年级 · Unit 2 Mindset & Exam Readiness", desc: "中考冲刺核心动词、抽象名词与思辨词",
+        words: [
+          { word: "achieve", phon: "/əˈtʃiːv/", cn: "v. 达到；实现", ex: "With steady effort, you will achieve your goal." },
+          { word: "overcome", phon: "/ˌəʊvəˈkʌm/", cn: "v. 克服；战胜", ex: "He worked hard to overcome his fear of public speaking." },
+          { word: "manage", phon: "/ˈmænɪdʒ/", cn: "v. 管理；设法完成", ex: "Learning to manage your time well lowers exam stress." },
+          { word: "require", phon: "/rɪˈkwaɪə(r)/", cn: "v. 需要；要求", ex: "Mastery of reading skills will require daily practice." },
+          { word: "advantage", phon: "/ədˈvɑːntɪdʒ/", cn: "n. 优势；优点", ex: "Being bilingual gives you a clear advantage in life." },
+          { word: "focus", phon: "/ˈfəʊkəs/", cn: "v./n. 集中注意力；焦点", ex: "Turn off phone alerts so you can focus on homework." },
+          { word: "persuade", phon: "/pəˈsweɪd/", cn: "v. 说服；劝说", ex: "She used clear facts to persuade the judges." },
+          { word: "reflect", phon: "/rɪˈflekt/", cn: "v. 反思；反映", ex: "Take ten minutes each week to reflect on your mistakes." },
+          { word: "valuable", phon: "/ˈvæljuəbl/", cn: "adj. 有价值的；宝贵的", ex: "Mistakes often teach us the most valuable lessons." },
+          { word: "determined", phon: "/dɪˈtɜːmɪnd/", cn: "adj. 坚定的；下定决心的", ex: "The determined runner finished the race despite the rain." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BUILT-IN GRADED READING PASSAGES (6 Passages, Lexile 580L–1010L)
+    // =========================================================================
+    const BUILTIN_READINGS = [
+      {
+        id: "read-g7-1", grade: "7", lexile: "580L", title: "The Little Library on Wheels",
+        topic: "校园与阅读故事", wordCount: 145,
+        sentences: [
+          { en: "Every Saturday morning, Mr. Lin rides a bright blue bicycle into Sunshine Village.", cn: "每周六早晨，林先生都会骑着一辆亮蓝色的自行车来到阳光村。" },
+          { en: "Behind his seat, there is a wooden box painted with stars and clouds.", cn: "在他的车座后面，有一个画着星星和云朵的木箱。" },
+          { en: "Inside the box are more than sixty picture books and storybooks for children.", cn: "箱子里装着六十多本供孩子们阅读的绘本和故事书。" },
+          { en: "The village is far from the city, so the kids there had no public library before.", cn: "这个村子离城市很远，所以那里的孩子们以前没有公共图书馆。" },
+          { en: "When Mr. Lin rings his silver bell, children run out of their houses with big smiles.", cn: "当林先生按响银色的车铃时，孩子们就会面带灿烂的笑容跑出家门。" },
+          { en: "Each child can borrow two books for free and return them the next week.", cn: "每个孩子可以免费借两本书，并在下周归还。" },
+          { en: "Last month, twelve-year-old Mei finished reading her twentieth book and wrote a thank-you card.", cn: "上个月，十二岁的小梅读完了她的第二十本书，并写了一张感谢卡。" },
+          { en: "Mr. Lin says the wooden box feels heavy on the hill, yet his heart always feels light.", cn: "林先生说，爬坡时木箱很沉，但他的心里总是轻松愉悦的。" }
+        ],
+        glossary: {
+          wooden: "adj. 木制的", borrow: "v. 借入", return: "v. 归还",
+          twentieth: "num. 第二十", yet: "conj. 然而；但是", light: "adj. 轻松的；轻的"
+        },
+        grammar: [
+          { title: "There be 句型 + 过去分词后置定语", detail: "<strong>there is a wooden box painted with stars and clouds</strong>：painted with... 作后置定语修饰 wooden box，表示“画有星星和云朵的木箱”。" },
+          { title: "倒装句（地点状语提前）", detail: "<strong>Inside the box are more than sixty picture books...</strong>：介词短语 Inside the box 放在句首引起完全倒装，主语是复数 books，故用 are。" }
+        ],
+        quiz: [
+          {
+            type: "细节理解", evidenceIdx: 0,
+            q: "When does Mr. Lin visit Sunshine Village?",
+            options: ["Every Sunday afternoon.", "Every Saturday morning.", "Every Monday evening.", "Twice a month."],
+            answer: 1,
+            explain: "定位第 1 句：Every Saturday morning, Mr. Lin rides a bright blue bicycle into Sunshine Village."
+          },
+          {
+            type: "细节理解", evidenceIdx: 3,
+            q: "Why did Mr. Lin bring books to the village?",
+            options: ["To sell cheap books.", "Because the village had no public library.", "To find a new job there.", "Because Mei asked him to."],
+            answer: 1,
+            explain: "定位第 4 句：村子离城市很远，孩子们以前没有公共图书馆。"
+          },
+          {
+            type: "词义猜测", evidenceIdx: 7,
+            q: "What does the word 'light' mean in the last sentence?",
+            options: ["Bright like a lamp.", "Happy and relaxed.", "Empty and boring.", "Very fast."],
+            answer: 1,
+            explain: "定位第 8 句：前半句说箱子 heavy（沉重），后半句用 yet 转折，说明内心 light 指“轻松愉悦的”。"
+          },
+          {
+            type: "主旨大意", evidenceIdx: 2,
+            q: "What is the best summary of this passage?",
+            options: ["How to fix an old blue bicycle.", "A kind man brings reading joy to village kids.", "Mei's trip to a big city library.", "Why wooden boxes are useful."],
+            answer: 1,
+            explain: "全文围绕林先生用自行车流动书箱给乡村孩子送去阅读快乐展开。"
+          }
+        ]
+      },
+      {
+        id: "read-g7-2", grade: "7", lexile: "660L", title: "Why Do Bees Dance?",
+        topic: "自然科学科普", wordCount: 158,
+        sentences: [
+          { en: "Have you ever watched honeybees flying around bright garden flowers?", cn: "你曾经观察过蜜蜂在鲜艳的花园花朵周围飞舞吗？" },
+          { en: "Bees are not only hard workers, but they are also clever communicators.", cn: "蜜蜂不仅是勤劳的工作者，还是聪明的沟通者。" },
+          { en: "When a worker bee finds sweet flowers, she flies back to the hive to share the news.", cn: "当一只工蜂找到甜美的花朵时，她会飞回蜂巢分享这个消息。" },
+          { en: "Because bees cannot speak words, they use a special 'waggle dance' instead.", cn: "因为蜜蜂不会用语言说话，它们就用一种特别的“摇摆舞”来代替。" },
+          { en: "The bee walks in a figure-eight path and shakes her body in the middle.", cn: "蜜蜂会走出一个“8”字形路线，并在中间抖动身体。" },
+          { en: "The direction of her dance shows other bees which way to fly toward the sun.", cn: "她跳舞的方向会告诉其他蜜蜂相对于太阳该往哪个方向飞。" },
+          { en: "Even more amazingly, the length of the shaking tells them how far away the food is.", cn: "更神奇的是，身体抖动的时间长短能告诉同伴食物有多远。" },
+          { en: "Thanks to this smart dance, the whole hive can collect honey quickly and safely.", cn: "多亏了这种聪明的舞蹈，整个蜂巢就能快速且安全地采集蜂蜜。" }
+        ],
+        glossary: {
+          hive: "n. 蜂巢", communicator: "n. 沟通者", waggle: "v./n. 摇摆",
+          direction: "n. 方向", length: "n. 长度；时长", collect: "v. 收集"
+        },
+        grammar: [
+          { title: "not only... but also... 并列结构", detail: "<strong>Bees are not only hard workers, but they are also clever communicators.</strong>：连接两个并列分句，意为“不仅……而且……”。" },
+          { title: "疑问词 + 不定式 / 宾语从句", detail: "<strong>shows other bees which way to fly</strong>（which way to fly 作直接宾语）；<strong>tells them how far away the food is</strong>（how far away 引导宾语从句，注意陈述语序）。" }
+        ],
+        quiz: [
+          {
+            type: "细节理解", evidenceIdx: 3,
+            q: "How do honeybees tell each other where food is?",
+            options: ["By making loud songs.", "By doing a special dance.", "By drawing on leaves.", "By waiting at the gate."],
+            answer: 1,
+            explain: "定位第 4 句：它们不会说话，而是使用特别的 waggle dance（摇摆舞）。"
+          },
+          {
+            type: "细节理解", evidenceIdx: 6,
+            q: "What does the length of the bee's shaking show?",
+            options: ["The color of the flowers.", "How far the food is.", "How many bees are hungry.", "What the weather will be."],
+            answer: 1,
+            explain: "定位第 7 句：the length of the shaking tells them how far away the food is。"
+          },
+          {
+            type: "推理判断", evidenceIdx: 5,
+            q: "What helps bees understand the direction in the dance?",
+            options: ["The position of the sun.", "The sound of the wind.", "The height of the grass.", "The smell of the rain."],
+            answer: 0,
+            explain: "定位第 6 句：跳舞方向结合太阳方位（toward the sun）指引飞行方向。"
+          },
+          {
+            type: "主旨大意", evidenceIdx: 1,
+            q: "What is the main purpose of the article?",
+            options: ["To explain how bees communicate through dancing.", "To teach readers how to keep bees at home.", "To compare bees with butterflies.", "To warn people about bee stings."],
+            answer: 0,
+            explain: "全文围绕“蜜蜂如何通过摇摆舞交流食物位置与距离”这一科普主题展开。"
+          }
+        ]
+      },
+      {
+        id: "read-g8-1", grade: "8", lexile: "780L", title: "The Power of a Ten-Minute Walk",
+        topic: "健康与学习效率", wordCount: 182,
+        sentences: [
+          { en: "Many middle school students believe that sitting at a desk for three hours straight leads to better grades.", cn: "许多中学生认为，在书桌前连续坐三个小时就能取得更好的成绩。" },
+          { en: "However, brain scientists have discovered that long periods without a break often slow down memory.", cn: "然而，脑科学家发现，长时间不休息反而常常会减慢记忆速度。" },
+          { en: "When you stare at textbooks for too long, your brain gets tired and stops storing new facts efficiently.", cn: "当你盯着课本看太久时，大脑会感到疲劳，不再高效地存储新知识。" },
+          { en: "A recent study tested two groups of eighth graders before a vocabulary quiz.", cn: "最近的一项研究在一次词汇测验前测试了两组八年级学生。" },
+          { en: "Group A reviewed silently indoors for fifty minutes, while Group B studied for forty minutes and then took a brisk ten-minute walk outside.", cn: "A 组在室内安静复习了 50 分钟，而 B 组学习了 40 分钟，随后到户外快走了 10 分钟。" },
+          { en: "Surprisingly, Group B scored nearly fifteen percent higher than Group A on the same test.", cn: "令人惊讶的是，B 组在同一次测验中的得分比 A 组高出近 15%。" },
+          { en: "Researchers explain that light movement sends more fresh oxygen to the brain and lowers exam anxiety.", cn: "研究人员解释说，轻度运动会向大脑输送更多新鲜氧气，并缓解考试焦虑。" },
+          { en: "Next time you feel stuck on a difficult math problem, stepping away for ten minutes might be the smartest study trick.", cn: "下次当你被一道数学难题卡住时，离开书桌散步十分钟或许是最聪明的学习窍门。" }
+        ],
+        glossary: {
+          straight: "adv. 连续地；笔直地", efficiently: "adv. 高效地", brisk: "adj. 轻快的；敏捷的",
+          oxygen: "n. 氧气", anxiety: "n. 焦虑", stuck: "adj. 卡住的；动弹不得的"
+        },
+        grammar: [
+          { title: "动名词短语作主语", detail: "<strong>sitting at a desk for three hours straight leads to...</strong> & <strong>stepping away for ten minutes might be...</strong>：动名词短语作主语时，谓语动词用单数。" },
+          { title: "while 表示对比转折", detail: "<strong>Group A reviewed..., while Group B studied...</strong>：while 在此处意为“而，然而”，用于对比两组实验对象的不同做法。" }
+        ],
+        quiz: [
+          {
+            type: "细节理解", evidenceIdx: 4,
+            q: "How long did Group B spend studying indoors before walking?",
+            options: ["Ten minutes.", "Thirty minutes.", "Forty minutes.", "Fifty minutes."],
+            answer: 2,
+            explain: "定位第 5 句：Group B studied for forty minutes and then took a brisk ten-minute walk outside。"
+          },
+          {
+            type: "细节理解", evidenceIdx: 6,
+            q: "According to researchers, how does a short walk help the brain?",
+            options: ["It replaces the need for sleep.", "It brings more oxygen and reduces anxiety.", "It makes textbooks easier to carry.", "It doubles reading speed immediately."],
+            answer: 1,
+            explain: "定位第 7 句：轻度运动向大脑输送更多新鲜氧气并缓解焦虑。"
+          },
+          {
+            type: "词义猜测", evidenceIdx: 4,
+            q: "What does the word 'brisk' in sentence 5 most likely mean?",
+            options: ["Quick and active.", "Slow and sleepy.", "Dangerous and steep.", "Cold and rainy."],
+            answer: 0,
+            explain: "结合上下文“10 分钟户外步行”和第 7 句 light movement（轻度运动），brisk 意为“轻快的、有活力的”。"
+          },
+          {
+            type: "推理判断", evidenceIdx: 7,
+            q: "What advice would the writer most likely give to students?",
+            options: ["Never study for more than ten minutes.", "Avoid taking breaks before big exams.", "Combine focused study with short outdoor breaks.", "Only do math homework in the park."],
+            answer: 2,
+            explain: "定位第 8 句及全文：把专注学习与短暂户外活动结合起来效果更好。"
+          }
+        ]
+      },
+      {
+        id: "read-g8-2", grade: "8", lexile: "840L", title: "Vertical Farms in the Sky",
+        topic: "未来科技与环保", wordCount: 190,
+        sentences: [
+          { en: "Imagine walking into a tall glass building in the middle of a crowded city and seeing rows of fresh lettuce growing from floor to ceiling.", cn: "想象一下，走进拥挤城市中心的一座高大玻璃建筑，看到一排排新鲜生菜从地板一直种到天花板。" },
+          { en: "This is not a scene from a science fiction movie; it is called a vertical farm.", cn: "这并不是科幻电影里的场景，它被称为“垂直农场”。" },
+          { en: "Instead of using wide fields and soil, vertical farms stack plant trays in tall towers and feed the roots with nutrient-rich water.", cn: "垂直农场不使用广阔的农田和土壤，而是将种植盘堆叠在高架上，并用富含营养的水滋养植物根部。" },
+          { en: "Special LED lights give each plant the exact color of light it needs to grow faster.", cn: "特殊的 LED 灯光会为每种植物提供其加速生长所需的精准光谱。" },
+          { en: "Because the indoor water is recycled, a vertical farm uses up to ninety percent less water than a traditional farm.", cn: "由于室内用水可以循环利用，垂直农场的耗水量比传统农场减少多达 90%。" },
+          { en: "Better still, vegetables are grown right inside the city, so trucks do not have to drive hundreds of miles to deliver them.", cn: "更棒的是，蔬菜直接在城市内部种植，卡车不必行驶数百英里去运输它们。" },
+          { en: "However, vertical farming still faces a big challenge: running all those artificial lights costs a large amount of electricity.", cn: "然而，垂直农业仍面临一大挑战：开启所有这些人工照明会消耗大量电力。" },
+          { en: "If engineers can power these sky farms with solar and wind energy, they could help feed millions of city residents sustainably.", cn: "如果工程师能用太阳能和风能为这些空中农场供电，它们就能以可持续的方式养活数百万城市居民。" }
+        ],
+        glossary: {
+          vertical: "adj. 垂直的", stack: "v. 堆叠", nutrient: "n. 营养物",
+          artificial: "adj. 人造的", resident: "n. 居民", sustainably: "adv. 可持续地"
+        },
+        grammar: [
+          { title: "instead of + 动名词", detail: "<strong>Instead of using wide fields and soil...</strong>：instead of 为介词短语，后面接名词或动名词，意为“而不是”。" },
+          { title: "定语从句（省略关系代词 that/which）", detail: "<strong>the exact color of light (that) it needs to grow faster</strong>：先行词是 color of light，在从句中作 needs 的宾语，关系代词省略。" }
+        ],
+        quiz: [
+          {
+            type: "细节理解", evidenceIdx: 2,
+            q: "How do vertical farms grow plants without soil?",
+            options: ["By using dry sand.", "By feeding roots with nutrient-rich water.", "By planting on roofs only.", "By collecting rainwater outside."],
+            answer: 1,
+            explain: "定位第 3 句：feed the roots with nutrient-rich water（用富含营养的水滋养根部）。"
+          },
+          {
+            type: "细节理解", evidenceIdx: 4,
+            q: "How much less water can a vertical farm use compared with a traditional farm?",
+            options: ["About 10% less.", "Up to 50% less.", "Up to 90% less.", "It uses more water."],
+            answer: 2,
+            explain: "定位第 5 句：uses up to ninety percent less water than a traditional farm。"
+          },
+          {
+            type: "细节理解", evidenceIdx: 6,
+            q: "What is the main problem with vertical farming mentioned in the passage?",
+            options: ["Vegetables taste too salty.", "The artificial lights require a lot of electricity.", "Cities have no tall buildings.", "Trucks cannot enter the buildings."],
+            answer: 1,
+            explain: "定位第 7 句：running all those artificial lights costs a large amount of electricity。"
+          },
+          {
+            type: "推理判断", evidenceIdx: 7,
+            q: "What is the writer's attitude toward the future of vertical farms?",
+            options: ["Hopeful if clean energy is used.", "Completely negative.", "Bored and uninterested.", "Doubtful that plants can grow indoors."],
+            answer: 0,
+            explain: "定位第 8 句：作者指出若结合太阳能和风能，垂直农场能可持续地养活数百万城市居民，持审慎乐观态度。"
+          }
+        ]
+      },
+      {
+        id: "read-g9-1", grade: "9", lexile: "930L", title: "Why We Forget What We Just Read",
+        topic: "认知心理与中考热点", wordCount: 205,
+        sentences: [
+          { en: "Have you ever reached the bottom of a page and suddenly realized you remember almost nothing from it?", cn: "你是否曾经读到一页书的底部，却突然意识到自己几乎什么都没记住？" },
+          { en: "Psychologists call this common habit 'passive reading', where your eyes move across the words while your mind wanders elsewhere.", cn: "心理学家将这种常见习惯称为“被动阅读”——你的眼睛在文字上移动，思绪却飘到了别处。" },
+          { en: "In contrast, active readers treat a text like a two-way conversation rather than a one-way broadcast.", cn: "相比之下，主动阅读者会把文章当作双向对话，而不是单向广播。" },
+          { en: "One proven technique is called retrieval practice: after finishing a paragraph, close the book and summarize its main idea in your own words.", cn: "一种经过验证的技巧叫做“提取练习”：读完一段后合上书，用自己的话总结大意。" },
+          { en: "At first, pulling ideas out of your memory feels harder than simply highlighting sentences with a bright marker.", cn: "起初，从记忆中提取观点比单纯用荧光笔划句子感觉更费力。" },
+          { en: "Yet it is precisely this mental effort that strengthens the pathways in your brain and locks knowledge in for the long term.", cn: "然而，正是这种脑力投入强化了大脑中的神经通路，并将知识长期锁定。" },
+          { en: "Another effective strategy is asking 'why' and 'how' questions in the margin whenever a new claim appears.", cn: "另一种有效策略是每当出现新观点时，在页边空白处写下“为什么”和“如何”类问题。" },
+          { en: "Once students shift from merely recognizing words to actively wrestling with ideas, reading becomes both deeper and far more rewarding.", cn: "一旦学生从单纯认读文字转向主动思考观点，阅读就会变得既深刻又更有收获。" }
+        ],
+        glossary: {
+          passive: "adj. 被动的", wander: "v. 漫游；走神", retrieval: "n. 提取；检索",
+          precisely: "adv. 正是；精确地", margin: "n. 页边空白", wrestle: "v. 努力应对；角力"
+        },
+        grammar: [
+          { title: "强调句型 It is ... that ...", detail: "<strong>it is precisely this mental effort that strengthens the pathways in your brain</strong>：去掉 It is 和 that 后句子依然完整，用于强调主语 this mental effort。" },
+          { title: "Once 引导的条件/时间状语从句", detail: "<strong>Once students shift from A to B, reading becomes...</strong>：shift from doing A to doing B（从做 A 转向做 B），to 是介词，后接动名词。" }
+        ],
+        quiz: [
+          {
+            type: "词义猜测", evidenceIdx: 1,
+            q: "What happens during 'passive reading'?",
+            options: ["Readers debate with the author.", "Eyes scan words while the mind drifts away.", "Readers write notes in the margin.", "Readers read every sentence aloud."],
+            answer: 1,
+            explain: "定位第 2 句：where your eyes move across the words while your mind wanders elsewhere。"
+          },
+          {
+            type: "细节理解", evidenceIdx: 3,
+            q: "How do you do 'retrieval practice' according to the passage?",
+            options: ["Highlight every line with a bright marker.", "Read the same page ten times quickly.", "Close the book and retell the main idea in your own words.", "Copy the whole paragraph into a notebook."],
+            answer: 2,
+            explain: "定位第 4 句：close the book and summarize its main idea in your own words。"
+          },
+          {
+            type: "推理判断", evidenceIdx: 5,
+            q: "Why is retrieval practice more effective than just highlighting?",
+            options: ["Because highlighting ruins expensive books.", "Because mental effort strengthens memory pathways.", "Because retrieval practice takes zero effort.", "Because markers run out of ink quickly."],
+            answer: 1,
+            explain: "定位第 6 句：正是提取过程中的脑力努力强化了大脑记忆通路。"
+          },
+          {
+            type: "主旨大意", evidenceIdx: 7,
+            q: "Which title best fits this passage?",
+            options: ["How to Choose the Best Marker", "From Passive Scanning to Active Reading", "Why Reading Books Is Outdated", "The History of Psychology"],
+            answer: 1,
+            explain: "全文对比被动阅读与主动阅读，并介绍提取练习和页边提问两种主动阅读策略。"
+          }
+        ]
+      },
+      {
+        id: "read-g9-2", grade: "9", lexile: "1010L", title: "Can AI Replace Human Creativity?",
+        topic: "人工智能与思辨阅读", wordCount: 215,
+        sentences: [
+          { en: "Over the past few years, artificial intelligence tools have surprised the world by painting artwork, composing music, and drafting stories in seconds.", cn: "在过去几年里，人工智能工具能在几秒钟内绘制画作、谱写音乐并起草故事，令世界惊叹。" },
+          { en: "Seeing how fast machines produce polished work, some people worry that human artists and writers may soon lose their purpose.", cn: "看到机器能如此迅速地生成精致作品，一些人担心人类艺术家和作家可能很快会失去价值。" },
+          { en: "To understand this debate, we should examine how AI actually creates.", cn: "要理解这场争论，我们应该审视人工智能究竟是如何创作的。" },
+          { en: "Most AI models learn patterns from millions of existing works made by humans and then remix those patterns to answer a prompt.", cn: "大多数 AI 模型从人类创作的数百万现有作品中学习规律，然后再重新组合这些规律来响应指令。" },
+          { en: "Therefore, while AI excels at speed and imitation, it does not truly feel heartbreak, joy, or the quiet courage of overcoming failure.", cn: "因此，尽管 AI 擅长速度与模仿，但它并不会真正感受到心碎、喜悦或克服失败时的静默勇气。" },
+          { en: "Great art moves us not merely because it looks neat, but because it connects one lived human experience with another.", cn: "伟大的艺术打动我们，并不仅仅因为它看起来工整精致，而是因为它将一种真实的人类生命体验与另一种联系在一起。" },
+          { en: "Many forward-thinking creators now treat AI as a brainstorming partner—a tool that handles rough drafts while humans supply taste, meaning, and emotional truth.", cn: "许多具有前瞻性的创作者如今把 AI 视为头脑风暴伙伴——一种处理初稿的工具，而人类负责提供审美、意义与情感真实。" },
+          { en: "Rather than ending human creativity, intelligent tools challenge us to ask deeper questions about what makes our voices uniquely human.", cn: "智能工具非但不会终结人类创造力，反而促使我们去追问更深刻的问题：究竟是什么让我们的声音独一无二地属于人类。" }
+        ],
+        glossary: {
+          polished: "adj. 精致的；打磨过的", remix: "v. 重新混合/组合", excel: "v. 擅长（excel at）",
+          imitation: "n. 模仿", brainstorming: "n. 头脑风暴", uniquely: "adv. 独特地"
+        },
+        grammar: [
+          { title: "not merely because..., but because...", detail: "<strong>moves us not merely because it looks neat, but because it connects...</strong>：意为“不仅仅是因为……，而是因为……”，中考书面表达与阅读高频高级句型。" },
+          { title: "Rather than + 动名词（放句首）", detail: "<strong>Rather than ending human creativity, intelligent tools challenge us to...</strong>：意为“非但没有终结……，反而促使我们……”。" }
+        ],
+        quiz: [
+          {
+            type: "细节理解", evidenceIdx: 3,
+            q: "How do most AI models generate new artwork or stories?",
+            options: ["By experiencing real human emotions.", "By learning and remixing patterns from existing human works.", "By interviewing famous writers live.", "By copying one single book word for word."],
+            answer: 1,
+            explain: "定位第 4 句：AI 从数百万人类既有作品中学习模式并重组。"
+          },
+          {
+            type: "细节理解", evidenceIdx: 4,
+            q: "What is AI's limitation compared with human creators?",
+            options: ["It works too slowly.", "It cannot combine different styles.", "It lacks genuine personal feelings and lived experience.", "It can only paint black-and-white pictures."],
+            answer: 2,
+            explain: "定位第 5 句：AI 无法真正体会心碎、喜悦与克服失败的真实情感体验。"
+          },
+          {
+            type: "推理判断", evidenceIdx: 6,
+            q: "How do forward-thinking creators currently use AI?",
+            options: ["They refuse to touch any computer.", "They let AI make all final artistic choices.", "They use it as a partner for drafts while keeping human meaning.", "They use it only for math homework."],
+            answer: 2,
+            explain: "定位第 7 句：把 AI 当作头脑风暴和初稿伙伴，由人类把控审美与意义。"
+          },
+          {
+            type: "主旨大意", evidenceIdx: 7,
+            q: "What is the writer's main conclusion?",
+            options: ["AI will completely replace all human writers next year.", "AI tools are useless for creative work.", "AI reshapes creative workflows but cannot replace human emotional depth.", "Students should stop learning art and music."],
+            answer: 2,
+            explain: "定位第 6、8 句：AI 改变创作方式，但无法替代人类独有的情感深度与生命体验。"
+          }
+        ]
+      }
+    ];
+
+    // General mini dictionary for lookup in reading passages
+    const GENERAL_DICT = {
+      every: "每个", saturday: "周六", morning: "早晨", rides: "骑行", bright: "明亮的", blue: "蓝色的",
+      bicycle: "自行车", village: "村庄", behind: "在…后面", seat: "座位", wooden: "木制的", box: "箱子",
+      painted: "涂绘的", stars: "星星", clouds: "云朵", inside: "在…里面", more: "更多", sixty: "六十",
+      picture: "图画", storybooks: "故事书", children: "孩子们", far: "远的", city: "城市", public: "公共的",
+      library: "图书馆", rings: "按响", silver: "银色的", bell: "铃", houses: "房子", smiles: "微笑",
+      borrow: "借入", free: "免费的", return: "归还", finished: "完成", twentieth: "第二十", heavy: "沉重的",
+      hill: "山坡", heart: "心", light: "轻的/轻松的", honeybees: "蜜蜂", flowers: "花朵", clever: "聪明的",
+      communicators: "沟通者", sweet: "甜美的", hive: "蜂巢", share: "分享", speak: "说", special: "特别的",
+      waggle: "摇摆", dance: "舞蹈", shakes: "抖动", direction: "方向", toward: "朝向", amazingly: "令人惊讶地",
+      length: "长度/时长", collect: "收集", quickly: "快速地", safely: "安全地", believe: "相信",
+      straight: "连续地", grades: "成绩", however: "然而", scientists: "科学家", discovered: "发现",
+      periods: "时期/段时间", break: "休息", memory: "记忆", stare: "盯着看", textbooks: "课本",
+      tired: "疲惫的", storing: "存储", efficiently: "高效地", recent: "最近的", study: "研究",
+      vocabulary: "词汇", reviewed: "复习", silently: "安静地", indoors: "在室内", brisk: "轻快的",
+      surprisingly: "令人惊讶地", scored: "得分", nearly: "几乎", percent: "百分比", researchers: "研究人员",
+      movement: "运动", oxygen: "氧气", lowers: "降低", anxiety: "焦虑", stuck: "卡住的", trick: "窍门",
+      imagine: "想象", crowded: "拥挤的", rows: "排/行", lettuce: "生菜", ceiling: "天花板",
+      scene: "场景", fiction: "虚构/小说", vertical: "垂直的", instead: "代替", fields: "田地",
+      soil: "土壤", stack: "堆叠", trays: "托盘", towers: "塔/高架", roots: "根部", nutrient: "营养",
+      exact: "精准的", recycled: "循环利用的", traditional: "传统的", deliver: "运送", challenge: "挑战",
+      artificial: "人造的", electricity: "电力", engineers: "工程师", solar: "太阳能的", residents: "居民",
+      sustainably: "可持续地", reached: "到达", bottom: "底部", realized: "意识到", psychologists: "心理学家",
+      passive: "被动的", wanders: "走神/漫游", contrast: "对比", conversation: "对话", broadcast: "广播",
+      proven: "经过验证的", technique: "技巧", retrieval: "提取/检索", paragraph: "段落", summarize: "总结",
+      highlighting: "高亮标注", marker: "荧光笔", precisely: "正是/精确地", mental: "脑力的/心理的",
+      effort: "努力", strengthens: "强化", pathways: "通路", strategy: "策略", margin: "页边空白",
+      claim: "观点/主张", shift: "转变", merely: "仅仅", recognizing: "认出", wrestling: "努力应对",
+      rewarding: "有收获的", intelligence: "智能", surprised: "使惊讶", artwork: "艺术作品",
+      composing: "谱曲", drafting: "起草", polished: "精致的", purpose: "目的/价值", debate: "争论",
+      examine: "审视", patterns: "规律/模式", existing: "现有的", remix: "重组", prompt: "指令/提示",
+      therefore: "因此", excels: "擅长", imitation: "模仿", heartbreak: "心碎", courage: "勇气",
+      overcoming: "克服", failure: "失败", connects: "连接", experience: "经历", brainstorming: "头脑风暴",
+      partner: "伙伴", taste: "审美/品味", emotional: "情感的", uniquely: "独特地"
+    };
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = "lexipath_junior_v1";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          return {
+            masteredWords: d.masteredWords || [],
+            wordStatuses: d.wordStatuses || {}, // lowerWord -> 'unknown' | 'learning' | 'known'
+            notebook: d.notebook || [],         // [{ word, phon, cn, ex, source: 'dictation'|'reading', wrongCount }]
+            quizScores: d.quizScores || {},     // readingId -> { correct, total }
+            customUnits: d.customUnits || [],
+            customReadings: d.customReadings || []
+          };
+        }
+      } catch (e) {}
+      return {
+        masteredWords: [],
+        wordStatuses: {},
+        notebook: [],
+        quizScores: {},
+        customUnits: [],
+        customReadings: []
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      refreshDashboard();
+    }
+
+    function allUnits() { return [...state.customUnits, ...BUILTIN_UNITS]; }
+    function allReadings() { return [...state.customReadings, ...BUILTIN_READINGS]; }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // =========================================================================
+    // 4. SPEECH SYNTHESIS (TTS)
+    // =========================================================================
+    let speechRate = 0.9;
+    let isReadingAll = false;
+
+    function stopSpeech() {
+      isReadingAll = false;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.querySelectorAll(".speaking-sent").forEach(el => el.classList.remove("speaking-sent"));
+      const btn = document.getElementById("btnReadAll");
+      if (btn) btn.textContent = "🔊 全文连读";
+    }
+
+    function pickEnVoice() {
+      const vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      return vs.find(v => /en-US/i.test(v.lang) && /Samantha|Google|Natural|Aria|Jenny/i.test(v.name))
+          || vs.find(v => /en-US/i.test(v.lang))
+          || vs.find(v => /^en/i.test(v.lang))
+          || null;
+    }
+
+    function speakText(text, rate = speechRate, onEnd = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器不支持语音合成");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      const v = pickEnVoice();
+      if (v) u.voice = v;
+      if (onEnd) u.onend = onEnd;
+      window.speechSynthesis.speak(u);
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & DASHBOARD
+    // =========================================================================
+    let currentTab = "vocab";
+
+    function switchTab(tab, subAction = null) {
+      stopSpeech();
+      currentTab = tab;
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["vocab", "reading", "notebook"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+
+      if (tab === "vocab") renderVocabUnits();
+      if (tab === "reading") renderReadingCards();
+      if (tab === "notebook") {
+        setNotebookSub(subAction || "list");
+      }
+    }
+
+    function refreshDashboard() {
+      document.getElementById("statMastered").textContent = state.masteredWords.length;
+      const activeWrong = state.notebook.filter(x => state.wordStatuses[x.word.toLowerCase()] !== "known");
+      document.getElementById("statWrong").textContent = activeWrong.length;
+      document.getElementById("navWrongCount").textContent = activeWrong.length;
+
+      const totalR = allReadings().length;
+      const doneR = Object.keys(state.quizScores).length;
+      document.getElementById("statReadDone").textContent = `${doneR} / ${totalR}`;
+
+      let sumC = 0, sumT = 0;
+      Object.values(state.quizScores).forEach(s => { sumC += s.correct; sumT += s.total; });
+      document.getElementById("statQuizAcc").textContent = sumT ? Math.round((sumC / sumT) * 100) + "%" : "--";
+    }
+
+    // =========================================================================
+    // 6. MODULE 1: UNIT VOCAB & DICTATION & CLOZE
+    // =========================================================================
+    let vocabGradeFilter = "ALL";
+    let activeUnit = null;
+    let vocabMode = "preview";
+    let maskState = { cn: false, en: false };
+
+    // Dictation state
+    let dictQueue = [];
+    let dictIdx = 0;
+    let dictHintCount = 0;
+    let dictShowCn = true;
+    let dictStepDone = false;
+
+    // Cloze state
+    let clozeIdx = 0;
+
+    function filterVocabGrade(g) {
+      vocabGradeFilter = g;
+      document.querySelectorAll("#vocabGradeFilter .pill").forEach(p => p.classList.toggle("active", p.dataset.grade === g));
+      renderVocabUnits();
+    }
+
+    function renderVocabUnits() {
+      const list = allUnits().filter(u => vocabGradeFilter === "ALL" || u.grade === vocabGradeFilter);
+      const grid = document.getElementById("vocabUnitGrid");
+      grid.innerHTML = list.map(u => {
+        const masteredInUnit = u.words.filter(w => state.masteredWords.includes(w.word.toLowerCase())).length;
+        const pct = Math.round((masteredInUnit / Math.max(1, u.words.length)) * 100);
+        return `
+          <div class="item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-g${u.grade}">${u.grade}年级</span>
+              ${u.isCustom ? `<span class="tag tag-custom">自定义</span>` : `<span style="font-size:12px;color:var(--muted);font-weight:700;">${u.words.length} 词</span>`}
+            </div>
+            <div style="font-size:16px; font-weight:800;">${esc(u.title)}</div>
+            <div style="font-size:13px; color:var(--muted);">${esc(u.desc || "")}</div>
+            <div style="margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:4px;">
+                <span>听写掌握进度</span><strong>${masteredInUnit} / ${u.words.length} (${pct}%)</strong>
+              </div>
+              <div style="height:7px; background:#E2E8F0; border-radius:999px; overflow:hidden;">
+                <div style="height:100%; width:${pct}%; background:var(--green); border-radius:999px;"></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:auto; padding-top:6px;">
+              <button class="btn btn-soft btn-sm" style="flex:1;" onclick="openVocabUnit('${u.id}', 'preview')">📋 预习</button>
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openVocabUnit('${u.id}', 'dictation')">🎧 听写</button>
+              <button class="btn btn-indigo btn-sm" style="flex:1;" onclick="openVocabUnit('${u.id}', 'cloze')">✍️ 填空</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openVocabUnit(unitId, mode = "preview") {
+      const unit = allUnits().find(u => u.id === unitId);
+      if (!unit) return;
+      activeUnit = unit;
+      document.getElementById("vocabUnitsView").classList.add("hidden");
+      document.getElementById("vocabWorkView").classList.remove("hidden");
+      document.getElementById("activeUnitTitle").textContent = unit.title;
+      setVocabMode(mode);
+    }
+
+    function closeVocabUnit() {
+      stopSpeech();
+      document.getElementById("vocabWorkView").classList.add("hidden");
+      document.getElementById("vocabUnitsView").classList.remove("hidden");
+      renderVocabUnits();
+    }
+
+    function setVocabMode(mode) {
+      stopSpeech();
+      vocabMode = mode;
+      ["preview", "dictation", "cloze"].forEach(m => {
+        document.getElementById("vocabMode-" + m).classList.toggle("hidden", m !== mode);
+        const btn = document.getElementById("modeBtn-" + m);
+        btn.className = "btn btn-sm " + (m === mode ? "btn-indigo" : "btn-soft");
+      });
+
+      if (mode === "preview") renderPreviewList();
+      if (mode === "dictation") initDictation(activeUnit.words);
+      if (mode === "cloze") initCloze(activeUnit.words);
+    }
+
+    function toggleMask(which) {
+      maskState[which] = !maskState[which];
+      document.getElementById("btnMaskCn").textContent = maskState.cn ? "👁️ 取消遮挡中文" : "👁️ 遮挡中文自测";
+      document.getElementById("btnMaskEn").textContent = maskState.en ? "👁️ 取消遮挡英文" : "👁️ 遮挡英文自测";
+      renderPreviewList();
+    }
+
+    function renderPreviewList() {
+      if (!activeUnit) return;
+      const el = document.getElementById("previewWordList");
+      el.innerHTML = activeUnit.words.map(w => {
+        const isOk = state.masteredWords.includes(w.word.toLowerCase());
+        return `
+          <div class="word-row">
+            <div>
+              <div class="word-en ${maskState.en ? "mask-blur" : ""}" onclick="this.classList.toggle('unmasked')">${esc(w.word)}</div>
+              <div class="word-phon">${esc(w.phon || "")}</div>
+            </div>
+            <div class="word-cn ${maskState.cn ? "mask-blur" : ""}" onclick="this.classList.toggle('unmasked')">${esc(w.cn)}</div>
+            <div class="word-ex">${esc(w.ex || "")}</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${isOk ? `<span class="tag tag-g7">已通过</span>` : ""}
+              <button class="btn btn-soft btn-sm" onclick="speakText('${esc(w.word).replace(/'/g, "\\'")}')">🔊</button>
+              <button class="btn btn-red btn-sm" title="加入错词本" onclick="addToNotebook('${esc(w.word).replace(/'/g, "\\'")}', '${esc(w.phon || "").replace(/'/g, "\\'")}', '${esc(w.cn).replace(/'/g, "\\'")}', '${esc(w.ex || "").replace(/'/g, "\\'")}', 'dictation')">📌</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- Dictation Engine ---
+    function initDictation(words) {
+      dictQueue = [...words];
+      dictIdx = 0;
+      loadDictItem();
+    }
+
+    function loadDictItem() {
+      if (dictIdx >= dictQueue.length) {
+        document.getElementById("dictProgress").textContent = "全部完成 🎉";
+        document.getElementById("dictCnHint").textContent = "本轮听写已完成！";
+        document.getElementById("dictPhonHint").textContent = "错词已自动收入错词本，随时可专项复盘。";
+        document.getElementById("letterFeedback").innerHTML = "";
+        document.getElementById("dictInput").value = "";
+        document.getElementById("dictFeedbackMsg").innerHTML = `<span style="color:var(--green);">✅ 干得漂亮！点击上方切换“语境填空”或返回单元列表。</span>`;
+        return;
+      }
+      const item = dictQueue[dictIdx];
+      dictHintCount = 0;
+      dictStepDone = false;
+      document.getElementById("dictProgress").textContent = `第 ${dictIdx + 1} / ${dictQueue.length} 词`;
+      document.getElementById("dictCnHint").textContent = dictShowCn ? item.cn : "（释义已隐藏，请纯听音拼写）";
+      document.getElementById("dictPhonHint").textContent = item.phon || "";
+      document.getElementById("dictFeedbackMsg").textContent = "";
+      document.getElementById("btnDictSubmit").textContent = "核对拼写 (Enter)";
+
+      const inp = document.getElementById("dictInput");
+      inp.value = "";
+      inp.className = "dict-input";
+      inp.focus();
+
+      renderLetterBoxes(item.word, "");
+      playCurrentDictWord();
+    }
+
+    function renderLetterBoxes(target, typed) {
+      const box = document.getElementById("letterFeedback");
+      const tLow = target.toLowerCase();
+      const uLow = typed.toLowerCase();
+      let html = "";
+      for (let i = 0; i < target.length; i++) {
+        if (i < typed.length) {
+          const match = uLow[i] === tLow[i];
+          html += `<span class="lf-char ${match ? "match" : "mismatch"}">${esc(typed[i])}</span>`;
+        } else if (i < dictHintCount) {
+          html += `<span class="lf-char hinted">${esc(target[i])}</span>`;
+        } else {
+          html += `<span class="lf-char">_</span>`;
+        }
+      }
+      box.innerHTML = html;
+    }
+
+    function playCurrentDictWord() {
+      const item = dictQueue[dictIdx];
+      if (item) speakText(item.word, speechRate);
+    }
+
+    function toggleDictSpeed() {
+      speechRate = speechRate === 0.9 ? 0.75 : (speechRate === 0.75 ? 1.0 : 0.9);
+      document.getElementById("btnDictSpeed").textContent = speechRate === 0.75 ? "🐢 慢速 0.75x" : (speechRate === 0.9 ? "🐢 语速 0.9x" : "🐇 标准 1.0x");
+      playCurrentDictWord();
+    }
+
+    function toggleDictCnHint() {
+      dictShowCn = !dictShowCn;
+      document.getElementById("btnDictCnToggle").textContent = dictShowCn ? "👁️ 隐藏释义" : "👁️ 显示释义";
+      const item = dictQueue[dictIdx];
+      if (item) document.getElementById("dictCnHint").textContent = dictShowCn ? item.cn : "（释义已隐藏，请纯听音拼写）";
+    }
+
+    function revealDictHint() {
+      const item = dictQueue[dictIdx];
+      if (!item) return;
+      dictHintCount = Math.min(item.word.length, dictHintCount + 1);
+      renderLetterBoxes(item.word, document.getElementById("dictInput").value.trim());
+    }
+
+    function checkDictInput() {
+      const item = dictQueue[dictIdx];
+      if (!item) return;
+      if (dictStepDone) {
+        dictIdx++;
+        loadDictItem();
+        return;
+      }
+      const inp = document.getElementById("dictInput");
+      const val = inp.value.trim();
+      const msg = document.getElementById("dictFeedbackMsg");
+
+      if (val.toLowerCase() === item.word.toLowerCase()) {
+        inp.className = "dict-input ok";
+        msg.innerHTML = `<span style="color:var(--green);">✅ 拼写完全正确！例句：${esc(item.ex || "")}</span>`;
+        if (!state.masteredWords.includes(item.word.toLowerCase())) {
+          state.masteredWords.push(item.word.toLowerCase());
+        }
+        state.wordStatuses[item.word.toLowerCase()] = "known";
+        saveState();
+        dictStepDone = true;
+        document.getElementById("btnDictSubmit").textContent = "下一个单词 (Enter) →";
+      } else {
+        inp.className = "dict-input err";
+        msg.innerHTML = `<span style="color:var(--red);">❌ 正确拼写：<strong>${esc(item.word)}</strong>（已自动收录至错词本，请重新输入一遍巩固）</span>`;
+        addToNotebook(item.word, item.phon, item.cn, item.ex, "dictation", true);
+        dictHintCount = item.word.length;
+        renderLetterBoxes(item.word, val);
+      }
+    }
+
+    function skipDictWord() {
+      const item = dictQueue[dictIdx];
+      if (!item) return;
+      addToNotebook(item.word, item.phon, item.cn, item.ex, "dictation", true);
+      showToast(`已跳过「${item.word}」并收录至错词本`);
+      dictIdx++;
+      loadDictItem();
+    }
+
+    // --- Context Cloze Engine ---
+    function initCloze(words) {
+      clozeIdx = 0;
+      loadClozeItem();
+    }
+
+    function loadClozeItem() {
+      const words = activeUnit.words;
+      if (clozeIdx >= words.length) {
+        document.getElementById("clozeProgress").textContent = "完成 🎉";
+        document.getElementById("clozeSentence").textContent = "本单元语境例句填空已全部完成！";
+        document.getElementById("clozeHint").textContent = "";
+        document.getElementById("clozeFeedback").innerHTML = `<span style="color:var(--green);">✅ 词汇语境运用已过关！</span>`;
+        return;
+      }
+      const item = words[clozeIdx];
+      document.getElementById("clozeProgress").textContent = `第 ${clozeIdx + 1} / ${words.length} 题`;
+      const baseEx = item.ex || `We learned the word ${item.word} in class today.`;
+      const re = new RegExp(`\\b${item.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[a-z]*\\b`, "i");
+      const masked = baseEx.replace(re, `<span style="display:inline-block;min-width:110px;border-bottom:3px solid var(--primary);color:var(--primary);text-align:center;">______</span>`);
+      document.getElementById("clozeSentence").innerHTML = masked;
+      document.getElementById("clozeHint").textContent = `提示：${item.cn}（首字母：${item.word[0]}...）`;
+      document.getElementById("clozeFeedback").textContent = "";
+      const inp = document.getElementById("clozeInput");
+      inp.value = "";
+      inp.focus();
+    }
+
+    function playCurrentClozeSentence() {
+      const item = activeUnit?.words[clozeIdx];
+      if (item && item.ex) speakText(item.ex, 0.88);
+    }
+
+    function checkClozeInput() {
+      const item = activeUnit?.words[clozeIdx];
+      if (!item) return;
+      const val = document.getElementById("clozeInput").value.trim().toLowerCase();
+      const target = item.word.toLowerCase();
+      const fb = document.getElementById("clozeFeedback");
+      if (val === target || (val.length > 3 && val.startsWith(target))) {
+        fb.innerHTML = `<span style="color:var(--green);">✅ 回答正确！原句：${esc(item.ex || item.word)}</span>`;
+        setTimeout(() => { clozeIdx++; loadClozeItem(); }, 850);
+      } else {
+        fb.innerHTML = `<span style="color:var(--red);">❌ 再试试看，提示：${esc(item.word.slice(0, 2))}... (${esc(item.cn)})</span>`;
+        addToNotebook(item.word, item.phon, item.cn, item.ex, "dictation", true);
+      }
+    }
+
+    function nextClozeQuestion(showAns) {
+      const item = activeUnit?.words[clozeIdx];
+      if (showAns && item) {
+        showToast(`参考答案：${item.word}`);
+        addToNotebook(item.word, item.phon, item.cn, item.ex, "dictation", true);
+      }
+      clozeIdx++;
+      loadClozeItem();
+    }
+
+    // =========================================================================
+    // 7. MODULE 2 & 3: GRADED READING + LUTE COLORING + QUIZ
+    // =========================================================================
+    let readingGradeFilter = "ALL";
+    let activeReading = null;
+    let showAllCn = false;
+    let activeLookupWord = "";
+    let quizVisible = true;
+    let quizExamMode = false;
+    let quizAnswers = {};
+    let quizSubmitted = false;
+    let quizTimerSec = 0;
+    let quizTimerHandle = null;
+
+    function filterReadingGrade(g) {
+      readingGradeFilter = g;
+      document.querySelectorAll("#readingGradeFilter .pill").forEach(p => p.classList.toggle("active", p.dataset.grade === g));
+      renderReadingCards();
+    }
+
+    function renderReadingCards() {
+      const list = allReadings().filter(r => readingGradeFilter === "ALL" || r.grade === readingGradeFilter);
+      const grid = document.getElementById("readingCardGrid");
+      grid.innerHTML = list.map(r => {
+        const sc = state.quizScores[r.id];
+        return `
+          <div class="item-card" style="cursor:pointer;" onclick="openReading('${r.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; gap:6px;">
+                <span class="tag tag-g${r.grade}">${r.grade}年级</span>
+                <span class="tag tag-lexile">${esc(r.lexile || "750L")}</span>
+                ${r.isCustom ? `<span class="tag tag-custom">自定义</span>` : ""}
+              </div>
+              ${sc ? `<span class="tag tag-g7">Quiz ${sc.correct}/${sc.total}</span>` : ""}
+            </div>
+            <div style="font-size:17px; font-weight:800; color:var(--text);">${esc(r.title)}</div>
+            <div style="font-size:13px; color:var(--muted);">${esc(r.topic || "英文精读")} · ${r.sentences.length} 句 · ${(r.quiz || []).length} 道阅读理解题</div>
+            <div style="margin-top:auto; padding-top:6px;">
+              <button class="btn btn-primary btn-sm" style="width:100%;">📖 进入精读 & Quiz</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openReading(readId) {
+      const r = allReadings().find(x => x.id === readId);
+      if (!r) return;
+      stopSpeech();
+      clearQuizTimer();
+      activeReading = r;
+      showAllCn = false;
+      quizVisible = (r.quiz && r.quiz.length > 0);
+      quizExamMode = false;
+      quizAnswers = {};
+      quizSubmitted = false;
+
+      document.getElementById("readingListView").classList.add("hidden");
+      document.getElementById("readingWorkView").classList.remove("hidden");
+
+      const gTag = document.getElementById("readGradeTag");
+      gTag.textContent = r.grade + "年级";
+      gTag.className = "tag tag-g" + r.grade;
+      document.getElementById("readLexileTag").textContent = r.lexile || "800L";
+      document.getElementById("readActiveTitle").textContent = r.title;
+      document.getElementById("btnToggleAllCn").textContent = "👁️ 显示全部译文";
+      document.getElementById("lookupBar").classList.remove("show");
+
+      updateSplitLayoutUI();
+      renderPassage();
+      renderGrammar();
+      renderQuiz();
+    }
+
+    function closeReading() {
+      stopSpeech();
+      clearQuizTimer();
+      document.getElementById("readingWorkView").classList.add("hidden");
+      document.getElementById("readingListView").classList.remove("hidden");
+      renderReadingCards();
+    }
+
+    function updateSplitLayoutUI() {
+      const layout = document.getElementById("readingSplitLayout");
+      const pane = document.getElementById("quizPane");
+      pane.classList.toggle("hidden", !quizVisible);
+      layout.classList.toggle("reading-only", !quizVisible);
+    }
+
+    function toggleQuizPane() {
+      quizVisible = !quizVisible;
+      updateSplitLayoutUI();
+    }
+
+    function renderPassage() {
+      if (!activeReading) return;
+      const box = document.getElementById("passageSentences");
+      box.innerHTML = activeReading.sentences.map((s, idx) => {
+        const tokensHtml = s.en.split(/(\s+)/).map(chunk => {
+          if (/^\s+$/.test(chunk)) return chunk;
+          const clean = chunk.toLowerCase().replace(/[^a-z'-]/g, "");
+          if (!clean) return esc(chunk);
+          const st = state.wordStatuses[clean] || "";
+          const cls = st ? `r-word st-${st}` : "r-word";
+          return `<span class="${cls}" data-word="${esc(clean)}" onclick="lookupReadingWord('${esc(clean).replace(/'/g, "\\'")}')">${esc(chunk)}</span>`;
+        }).join("");
+
+        return `
+          <div class="sentence-block" id="sentBlock_${idx}">
+            <div class="sent-top">
+              <span class="sent-num" title="点击朗读本句" onclick="speakSentence(${idx})">[${idx + 1}]</span>
+              <div class="sent-en">${tokensHtml}</div>
+            </div>
+            ${s.cn ? `<div class="sent-cn ${showAllCn ? "" : "hidden"}" id="sentCn_${idx}">${esc(s.cn)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleAllPassageCn() {
+      showAllCn = !showAllCn;
+      document.getElementById("btnToggleAllCn").textContent = showAllCn ? "👁️ 隐藏全部译文" : "👁️ 显示全部译文";
+      document.querySelectorAll(".sent-cn").forEach(el => el.classList.toggle("hidden", !showAllCn));
+    }
+
+    function speakSentence(idx) {
+      stopSpeech();
+      const s = activeReading?.sentences[idx];
+      if (!s) return;
+      const block = document.getElementById("sentBlock_" + idx);
+      if (block) block.classList.add("speaking-sent");
+      const cnEl = document.getElementById("sentCn_" + idx);
+      if (cnEl && !showAllCn) cnEl.classList.toggle("hidden");
+      speakText(s.en, 0.88, () => {
+        if (block) block.classList.remove("speaking-sent");
+      });
+    }
+
+    function toggleReadAllSentences() {
+      if (isReadingAll) {
+        stopSpeech();
+        return;
+      }
+      if (!activeReading) return;
+      isReadingAll = true;
+      document.getElementById("btnReadAll").textContent = "⏹️ 停止连读";
+      playSentenceChain(0);
+    }
+
+    function playSentenceChain(idx) {
+      if (!isReadingAll || !activeReading || idx >= activeReading.sentences.length) {
+        stopSpeech();
+        return;
+      }
+      document.querySelectorAll(".speaking-sent").forEach(el => el.classList.remove("speaking-sent"));
+      const block = document.getElementById("sentBlock_" + idx);
+      if (block) {
+        block.classList.add("speaking-sent");
+        block.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      speakText(activeReading.sentences[idx].en, 0.88, () => {
+        if (isReadingAll) playSentenceChain(idx + 1);
+      });
+    }
+
+    function lookupReadingWord(cleanWord) {
+      activeLookupWord = cleanWord;
+      const gloss = (activeReading.glossary && activeReading.glossary[cleanWord])
+                 || GENERAL_DICT[cleanWord]
+                 || findInUnits(cleanWord)
+                 || "点击右侧可标记为生词并收录进错词本";
+      document.getElementById("lkWord").textContent = cleanWord;
+      document.getElementById("lkPhon").textContent = findPhonInUnits(cleanWord);
+      document.getElementById("lkMeaning").textContent = gloss;
+      document.getElementById("lookupBar").classList.add("show");
+      speakText(cleanWord, 0.85);
+    }
+
+    function findInUnits(w) {
+      for (const u of allUnits()) {
+        const hit = u.words.find(x => x.word.toLowerCase() === w);
+        if (hit) return hit.cn;
+      }
+      return "";
+    }
+    function findPhonInUnits(w) {
+      for (const u of allUnits()) {
+        const hit = u.words.find(x => x.word.toLowerCase() === w);
+        if (hit && hit.phon) return hit.phon;
+      }
+      return "";
+    }
+
+    function setWordStatus(status) {
+      if (!activeLookupWord) return;
+      state.wordStatuses[activeLookupWord] = status;
+      if (status === "unknown" || status === "learning") {
+        const cn = document.getElementById("lkMeaning").textContent;
+        const phon = document.getElementById("lkPhon").textContent;
+        addToNotebook(activeLookupWord, phon, cn, `来自精读《${activeReading.title}》`, "reading", true);
+      }
+      saveState();
+      renderPassage();
+      showToast(`已将「${activeLookupWord}」标记为：${status === "unknown" ? "生词" : status === "learning" ? "学习中" : "已掌握"}`);
+    }
+
+    function renderGrammar() {
+      const box = document.getElementById("grammarBox");
+      const content = document.getElementById("grammarContent");
+      const list = activeReading.grammar || [];
+      if (!list.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      content.innerHTML = list.map(g => `
+        <div class="grammar-item">
+          <div style="font-weight:800; color:var(--text); margin-bottom:2px;">• ${esc(g.title)}</div>
+          <div style="color:var(--text-2);">${g.detail}</div>
+        </div>
+      `).join("");
+    }
+
+    // --- Quiz Engine ---
+    function clearQuizTimer() {
+      if (quizTimerHandle) clearInterval(quizTimerHandle);
+      quizTimerHandle = null;
+    }
+
+    function toggleQuizExamMode() {
+      quizExamMode = !quizExamMode;
+      resetCurrentQuiz();
+    }
+
+    function resetCurrentQuiz() {
+      clearQuizTimer();
+      quizAnswers = {};
+      quizSubmitted = false;
+      quizTimerSec = 0;
+      document.getElementById("btnQuizMode").textContent = quizExamMode ? "⚡ 切换即时解析" : "⏱️ 切换模拟计时";
+      document.getElementById("quizSummaryBox").classList.add("hidden");
+
+      if (quizExamMode) {
+        document.getElementById("quizTimerDisplay").textContent = "中考模拟计时：00:00";
+        quizTimerHandle = setInterval(() => {
+          quizTimerSec++;
+          const m = String(Math.floor(quizTimerSec / 60)).padStart(2, "0");
+          const s = String(quizTimerSec % 60).padStart(2, "0");
+          document.getElementById("quizTimerDisplay").textContent = `中考模拟计时：${m}:${s}`;
+        }, 1000);
+      } else {
+        document.getElementById("quizTimerDisplay").textContent = "模式：即时解析（选中即看答案）";
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizQuestionsContainer");
+      const qs = activeReading?.quiz || [];
+      if (!qs.length) {
+        container.innerHTML = `<div style="color:var(--muted); font-size:14px; padding:12px 0;">这篇自定义文章暂未附带 Quiz 题目，可专注进行左侧的精读与生词标记。</div>`;
+        document.getElementById("quizExamSubmitWrap").classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("quizExamSubmitWrap").classList.toggle("hidden", !quizExamMode || quizSubmitted);
+
+      container.innerHTML = qs.map((q, qi) => {
+        const chosen = quizAnswers[qi];
+        const showFeedback = (!quizExamMode && chosen !== undefined) || (quizExamMode && quizSubmitted);
+
+        return `
+          <div class="q-card">
+            <span class="q-type">${esc(q.type || "阅读理解")} · Q${qi + 1}</span>
+            <div class="q-stem">${esc(q.q)}</div>
+            <div>
+              ${q.options.map((opt, oi) => {
+                let cls = "q-opt";
+                if (showFeedback) {
+                  if (oi === q.answer) cls += " correct";
+                  else if (oi === chosen) cls += " wrong";
+                } else if (oi === chosen) {
+                  cls += " selected";
+                }
+                return `<button class="${cls}" ${showFeedback ? "disabled" : ""} onclick="selectQuizOption(${qi}, ${oi})">${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${showFeedback ? `
+              <div class="q-explain">
+                <div style="font-weight:800; margin-bottom:4px; color:${chosen === q.answer ? "var(--green)" : "var(--red)"};">
+                  ${chosen === q.answer ? "✅ 回答正确" : `❌ 正确答案：${String.fromCharCode(65 + q.answer)}`}
+                </div>
+                <div style="margin-bottom:8px;">${esc(q.explain || "")}</div>
+                ${typeof q.evidenceIdx === "number" ? `<button class="btn btn-amber btn-sm" onclick="locateEvidence(${q.evidenceIdx})">🔍 定位原文依据（第 ${q.evidenceIdx + 1} 句）</button>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectQuizOption(qi, oi) {
+      quizAnswers[qi] = oi;
+      if (!quizExamMode) {
+        const qs = activeReading.quiz;
+        if (Object.keys(quizAnswers).length === qs.length) {
+          recordQuizScore();
+        }
+      }
+      renderQuiz();
+    }
+
+    function submitExamQuiz() {
+      const qs = activeReading.quiz;
+      if (Object.keys(quizAnswers).length < qs.length) {
+        showToast("还有题目未作答，请全部选完再交卷！");
+        return;
+      }
+      clearQuizTimer();
+      quizSubmitted = true;
+      recordQuizScore();
+      renderQuiz();
+    }
+
+    function recordQuizScore() {
+      const qs = activeReading.quiz;
+      let correct = 0;
+      qs.forEach((q, i) => { if (quizAnswers[i] === q.answer) correct++; });
+      state.quizScores[activeReading.id] = { correct, total: qs.length };
+      saveState();
+      const box = document.getElementById("quizSummaryBox");
+      box.classList.remove("hidden");
+      const timeInfo = quizExamMode ? ` · 用时 ${Math.floor(quizTimerSec / 60)}分${quizTimerSec % 60}秒` : "";
+      box.textContent = `🎯 本篇成绩：${correct} / ${qs.length} 题正确（正确率 ${Math.round((correct / qs.length) * 100)}%）${timeInfo}`;
+    }
+
+    function locateEvidence(sentIdx) {
+      document.querySelectorAll(".evidence-hit").forEach(el => el.classList.remove("evidence-hit"));
+      const el = document.getElementById("sentBlock_" + sentIdx);
+      if (el) {
+        el.classList.add("evidence-hit");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        const cn = document.getElementById("sentCn_" + sentIdx);
+        if (cn) cn.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 8. MODULE 4: NOTEBOOK, CUSTOM IMPORT & BACKUP
+    // =========================================================================
+    let notebookFilter = "ALL";
+
+    function addToNotebook(word, phon, cn, ex, source = "dictation", silent = false) {
+      const low = word.toLowerCase();
+      const existing = state.notebook.find(x => x.word.toLowerCase() === low);
+      if (existing) {
+        existing.wrongCount = (existing.wrongCount || 1) + 1;
+        if (cn && !existing.cn) existing.cn = cn;
+      } else {
+        state.notebook.unshift({ word, phon: phon || "", cn: cn || "", ex: ex || "", source, wrongCount: 1 });
+      }
+      if (!state.wordStatuses[low] || state.wordStatuses[low] === "known") {
+        state.wordStatuses[low] = "unknown";
+      }
+      saveState();
+      if (!silent) showToast(`📌 已将「${word}」加入错词本`);
+    }
+
+    function setNotebookSub(sub) {
+      ["list", "import-vocab", "import-reading"].forEach(s => {
+        document.getElementById("nbSub-" + s).classList.toggle("hidden", s !== sub);
+        document.getElementById("nbBtn-" + s).className = "btn btn-sm " + (s === sub ? "btn-indigo" : "btn-soft");
+      });
+      if (sub === "list") renderNotebook();
+    }
+
+    function filterNotebook(f) {
+      notebookFilter = f;
+      document.querySelectorAll("[data-nbf]").forEach(p => p.classList.toggle("active", p.dataset.nbf === f));
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      const box = document.getElementById("notebookList");
+      const list = state.notebook.filter(x => notebookFilter === "ALL" || x.source === notebookFilter);
+      if (!list.length) {
+        box.innerHTML = `<div style="padding:28px; text-align:center; color:var(--muted);">当前错词/生词本为空。听写出错或精读中标红的单词会自动收录到这里！</div>`;
+        return;
+      }
+      box.innerHTML = list.map((w, idx) => {
+        const isKnown = state.wordStatuses[w.word.toLowerCase()] === "known";
+        return `
+          <div class="word-row">
+            <div>
+              <div class="word-en">${esc(w.word)}</div>
+              <div class="word-phon">${esc(w.phon)}</div>
+            </div>
+            <div class="word-cn">${esc(w.cn)}</div>
+            <div class="word-ex">
+              <span class="tag ${w.source === "dictation" ? "tag-g8" : "tag-g9"}" style="margin-right:6px;">${w.source === "dictation" ? "听写错词" : "精读生词"}</span>
+              ${esc(w.ex || "")}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-soft btn-sm" onclick="speakText('${esc(w.word).replace(/'/g, "\\'")}')">🔊</button>
+              <button class="btn ${isKnown ? "btn-green" : "btn-soft"} btn-sm" onclick="toggleNotebookKnown('${esc(w.word).replace(/'/g, "\\'")}')">${isKnown ? "✅ 已掌握" : "标为掌握"}</button>
+              <button class="btn btn-red btn-sm" onclick="removeNotebookWord('${esc(w.word).replace(/'/g, "\\'")}')">删除</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleNotebookKnown(word) {
+      const low = word.toLowerCase();
+      state.wordStatuses[low] = state.wordStatuses[low] === "known" ? "unknown" : "known";
+      saveState();
+      renderNotebook();
+    }
+
+    function removeNotebookWord(word) {
+      state.notebook = state.notebook.filter(x => x.word.toLowerCase() !== word.toLowerCase());
+      saveState();
+      renderNotebook();
+    }
+
+    function clearMasteredFromNotebook() {
+      const before = state.notebook.length;
+      state.notebook = state.notebook.filter(x => state.wordStatuses[x.word.toLowerCase()] !== "known");
+      saveState();
+      renderNotebook();
+      showToast(`已清理 ${before - state.notebook.length} 个已掌握词汇`);
+    }
+
+    function startWrongWordsDictation() {
+      const pending = state.notebook.filter(x => state.wordStatuses[x.word.toLowerCase()] !== "known");
+      if (!pending.length) {
+        showToast("当前没有待攻克的错词，真棒！");
+        return;
+      }
+      activeUnit = {
+        id: "wrong-special",
+        grade: "9",
+        title: `🔥 错词专项听写（${pending.length} 词）`,
+        words: pending
+      };
+      switchTab("vocab");
+      document.getElementById("vocabUnitsView").classList.add("hidden");
+      document.getElementById("vocabWorkView").classList.remove("hidden");
+      document.getElementById("activeUnitTitle").textContent = activeUnit.title;
+      setVocabMode("dictation");
+    }
+
+    // --- Custom Imports ---
+    function importCustomVocabUnit() {
+      const title = document.getElementById("impUnitTitle").value.trim() || "自定义单词单元";
+      const grade = document.getElementById("impUnitGrade").value;
+      const raw = document.getElementById("impVocabText").value.trim();
+      if (!raw) { showToast("请先输入单词列表"); return; }
+
+      const words = raw.split(/\n+/).map(line => {
+        const cleanLine = line.trim();
+        if (!cleanLine) return null;
+        if (cleanLine.includes("|")) {
+          const parts = cleanLine.split("|").map(s => s.trim());
+          return { word: parts[0], phon: parts[1] || "", cn: parts[2] || "", ex: parts[3] || "" };
+        }
+        const parts = cleanLine.split(/[,，\t]+/).map(s => s.trim());
+        return { word: parts[0], phon: "", cn: parts[1] || "自定义词汇", ex: parts[2] || "" };
+      }).filter(w => w && w.word);
+
+      if (!words.length) { showToast("未解析出有效单词，请检查格式"); return; }
+
+      const newUnit = {
+        id: "custom-u-" + Date.now(),
+        grade,
+        title,
+        desc: `自定义导入 · 共 ${words.length} 词`,
+        isCustom: true,
+        words
+      };
+      state.customUnits.unshift(newUnit);
+      saveState();
+      document.getElementById("impUnitTitle").value = "";
+      document.getElementById("impVocabText").value = "";
+      showToast(`✅ 成功导入「${title}」（${words.length} 词）`);
+      switchTab("vocab");
+      openVocabUnit(newUnit.id, "preview");
+    }
+
+    function importCustomReading() {
+      const title = document.getElementById("impReadTitle").value.trim() || "自定义精读短文";
+      const grade = document.getElementById("impReadGrade").value;
+      const lexile = document.getElementById("impReadLexile").value.trim() || "850L";
+      const body = document.getElementById("impReadBody").value.trim();
+      if (!body) { showToast("请先粘贴英文正文"); return; }
+
+      const rawSents = body.replace(/\s+/g, " ").match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [body];
+      const sentences = rawSents.map(s => ({ en: s.trim(), cn: "" })).filter(s => s.en);
+
+      const newRead = {
+        id: "custom-r-" + Date.now(),
+        grade,
+        lexile,
+        title,
+        topic: "自定义导入篇章",
+        isCustom: true,
+        sentences,
+        glossary: {},
+        grammar: [],
+        quiz: []
+      };
+      state.customReadings.unshift(newRead);
+      saveState();
+      document.getElementById("impReadTitle").value = "";
+      document.getElementById("impReadBody").value = "";
+      showToast(`✅ 成功导入《${title}》（共 ${sentences.length} 句）`);
+      switchTab("reading");
+      openReading(newRead.id);
+    }
+
+    // --- Export / Import JSON ---
+    function exportData() {
+      const blob = new Blob([JSON.stringify({ app: "LexiPath", version: 1, state }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lexipath-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📤 学习进度与自定义库已导出为 JSON");
+    }
+
+    function importData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const s = parsed.state || parsed;
+          if (!s || typeof s !== "object") throw new Error("bad");
+          state = {
+            masteredWords: s.masteredWords || [],
+            wordStatuses: s.wordStatuses || {},
+            notebook: s.notebook || [],
+            quizScores: s.quizScores || {},
+            customUnits: s.customUnits || [],
+            customReadings: s.customReadings || []
+          };
+          saveState();
+          renderVocabUnits();
+          renderReadingCards();
+          renderNotebook();
+          showToast("📥 备份数据已成功恢复！");
+        } catch (err) {
+          showToast("导入失败：JSON 文件格式不正确");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS & INIT
+    // =========================================================================
+    document.getElementById("dictInput").addEventListener("input", (e) => {
+      const item = dictQueue[dictIdx];
+      if (item && !dictStepDone) renderLetterBoxes(item.word, e.target.value.trim());
+    });
+    document.getElementById("dictInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); checkDictInput(); }
+      if (e.ctrlKey && e.code === "Space") { e.preventDefault(); playCurrentDictWord(); }
+    });
+    document.getElementById("clozeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); checkClozeInput(); }
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    refreshDashboard();
+    renderVocabUnits();
+  </script>
+</body>
+</html>
